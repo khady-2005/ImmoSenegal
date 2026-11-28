@@ -5,6 +5,8 @@ Ce projet implémente uniquement la plateforme **ImmoSénégal** (le projet 14 n
 
 **Stack :** Java 21, Spring Boot 3.4.5, Spring Security, PostgreSQL 16, Flyway, Cloudinary, Swagger/OpenAPI. Frontend : React 18, TypeScript, Vite, Tailwind CSS, carte Leaflet/OpenStreetMap (sans clé API).
 
+**Site déployé en ligne :** https://frontend-omega-five-11.vercel.app
+
 ## Cloner le projet
 
 ```bash
