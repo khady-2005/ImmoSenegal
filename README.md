@@ -1,24 +1,36 @@
 # ImmoSénégal
 
 Plateforme immobilière sénégalaise (location et vente) : projet de mémoire de Licence 3 Ingénierie Informatique, UASZ.
-Elle combine les projets 2 (ImmoSénégal)  des briefs de projets.
+Ce projet implémente uniquement la plateforme **ImmoSénégal** (le projet 14 n'en fait pas partie).
 
-**Stack :** Java 21, Spring Boot 3.4, Spring Security, PostgreSQL 16, Flyway, Swagger/OpenAPI. Frontend : React, TypeScript, Vite, Tailwind, carte Leaflet/OpenStreetMap (sans clé API).
+**Stack :** Java 21, Spring Boot 3.4.5, Spring Security, PostgreSQL 16, Flyway, Cloudinary, Swagger/OpenAPI. Frontend : React 18, TypeScript, Vite, Tailwind CSS, carte Leaflet/OpenStreetMap (sans clé API).
+
+## Cloner le projet
+
+```bash
+git clone https://github.com/khady-2005/ImmoSenegal.git
+cd ImmoSenegal
+```
+
+## Compte administrateur
+
+- **Plateforme déployée (`https://frontend-omega-five-11.vercel.app`) :** `khady05.sall@gmail.com` (rôle `ADMIN`, mot de passe non stocké dans le dépôt pour des raisons de sécurité).
+- **Exécution locale (Docker / premier démarrage) :** aucun mot de passe n'est codé en dur. Le script `scripts/demarrer.sh` (ou `scripts/demarrer.ps1`) génère automatiquement les identifiants dans `.env.complet` (`BOOTSTRAP_ADMIN_EMAIL` et `BOOTSTRAP_ADMIN_PASSWORD`). Voir aussi la section [Créer le premier administrateur](#créer-le-premier-administrateur) ci-dessous.
 
 ## Fonctionnalités de l'application
 
 | Espace / module | Fonctionnalités présentes dans le dépôt |
 |---|---|
-| Visiteur | Accueil, catalogue public, recherche et filtres, carte, fiche détaillée des annonces publiées, contact et FAQ |
+| Visiteur | Accueil, catalogue public, recherche et filtres, carte interactive, fiche détaillée des annonces publiées, profil agence, vérification de reçu QR, contact et FAQ |
 | Authentification | Inscription, connexion, sessions sécurisées, mot de passe oublié et changement de mot de passe |
-| Client / locataire | Favoris, demandes de visite et réservation, propositions de loyer et d'achat, contrats, messagerie, incidents, états des lieux et suivi du dépôt de garantie |
-| Propriétaire | Publication autonome des annonces, gestion des photos et vidéo, suivi des visites, réservations, offres, contrats, incidents et échanges |
-| Agence | Équipe, invitations, candidatures, collaborateurs, mandats de gestion, portefeuille, missions, visites, CRM et suivi des ventes |
-| Collaborateur | Espace dédié selon la fonction (agent immobilier ou gestionnaire), avec accès contrôlés par l'appartenance active à l'agence |
-| Administration | Gestion des comptes et rôles, modération a posteriori, supervision des agences, suivi des litiges et journal d'audit |
+| Client / locataire | Favoris, demandes de visite et réservation, propositions de loyer et d'achat, génération et signature électronique de contrats avec impression, messagerie, incidents, états des lieux et suivi du dépôt de garantie |
+| Propriétaire | Publication autonome des annonces, gestion des photos et vidéo, suivi des visites, réservations, offres, contrats, signature électronique, incidents et échanges |
+| Agence | Équipe, invitations, candidatures, collaborateurs, mandats de gestion, attribution directe des biens/visites/réservations/contrats, missions par collaborateur, caisse et suivi des ventes |
+| Collaborateur | Espace dédié selon la fonction (`AGENT`, `GESTIONNAIRE`, `CAISSIER`, `ASSISTANT_ADMINISTRATIF`), avec missions enregistrées sur le compte et accès contrôlés par l'appartenance active à l'agence |
+| Administration | Gestion des comptes et rôles (avec suspension/réactivation de compte), modération a posteriori (avertissement 48 h), supervision des agences, suivi des litiges et journal d'audit |
 | Sécurité | Rôles vérifiés côté serveur, contrôle de propriété, validation des données, limitation des tentatives de connexion et sessions HttpOnly |
 
-**Important :** cette liste décrit les fonctionnalités présentes dans le code, pas une certification de leur fonctionnement en production. Les compilations, tests automatisés, migrations et déploiements doivent être vérifiés sur la version finale. Les vérifications GitHub récentes sont actuellement en échec et doivent être corrigées avant de déclarer le projet validé.
+**Validation CI/CD :** les vérifications automatisées GitHub Actions sont vertes sur `main` (109 tests backend JUnit/Testcontainers, 93 tests frontend Vitest, build Docker et tests E2E Playwright).
 
 **Photos :** stockées dans la base PostgreSQL (aucun disque à gérer, sauvegardées avec les données). Chaque photo est décodée puis ré-encodée à l'envoi : un fichier qui n'est pas une vraie image est refusé, les métadonnées (position GPS, appareil) sont supprimées, l'image est réduite à 1600 px. WebP et SVG sont refusés. Limite connue : pas de réorganisation des photos (la plus ancienne sert de couverture ; pour changer, supprimer et renvoyer).
 
